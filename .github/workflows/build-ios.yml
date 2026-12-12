@@ -36,6 +36,22 @@ jobs:
         with:
           persist-credentials: false
 
+      # Hub 4 no longer implements the install command used by GameCI on macOS.
+      - name: Install Unity and iOS support with the standalone CLI
+        shell: bash
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          version=$(awk '/^m_EditorVersion:/{print $2}' "$PROJECT/ProjectSettings/ProjectVersion.txt")
+          curl -fsSL --retry 3 https://unity.com/install.sh | bash
+          export PATH="$HOME/.unity/bin:$PATH"
+          root=/Applications/Unity/Hub/Editor
+          mkdir -p "$root"
+          unity install-path --set "$root"
+          unity install "$version" --module ios --yes --non-interactive
+          test -x "$root/$version/Unity.app/Contents/MacOS/Unity"
+
       - name: Export Unity project for iOS
         uses: game-ci/unity-builder@eb1b9fba120c6e62c9fb7a7a81d6c107ce004c45 # v6.0.0
         env:

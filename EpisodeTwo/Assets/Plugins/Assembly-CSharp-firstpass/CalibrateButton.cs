@@ -55,15 +55,15 @@ public class CalibrateButton : MonoBehaviour
 
 	private void Disable()
 	{
-		base.gameObject.active = false;
+		base.gameObject.SetActive(false);
 	}
 
 	private void SetCalibrateButtonSize()
 	{
 		base.transform.position = new Vector3(0f, 0f, 0f);
 		SetRingsVisibility(false);
-		innerRing.gameObject.active = false;
-		outerRing.gameObject.active = false;
+		innerRing.gameObject.SetActive(false);
+		outerRing.gameObject.SetActive(false);
 		float num = Mathf.Min(Screen.width, Screen.height);
 		float num2 = num * buttonScale;
 		Vector2 vector = new Vector2(originalTransformPos.x * (float)Screen.width, originalTransformPos.y * (float)Screen.height);
@@ -86,7 +86,7 @@ public class CalibrateButton : MonoBehaviour
 
 	private void SetRingsVisibility(bool visible)
 	{
-		middleRing.gameObject.active = visible;
+		middleRing.gameObject.SetActive(visible);
 	}
 
 	private bool IsFingerDown()

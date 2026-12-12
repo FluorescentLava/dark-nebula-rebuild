@@ -219,7 +219,7 @@ public class tk2dButton : MonoBehaviour
 			{
 				ButtonPressedEvent(this);
 			}
-			if (base.gameObject.active)
+			if (base.gameObject.activeInHierarchy)
 			{
 				yield return StartCoroutine(LocalWaitForSeconds(pressedWaitTime));
 			}

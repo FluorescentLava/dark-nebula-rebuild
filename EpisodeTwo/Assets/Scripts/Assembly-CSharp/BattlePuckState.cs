@@ -7,10 +7,4 @@ public class BattlePuckState : EnemyState
 	{
 		battlePuck = p;
 	}
-
-	public override StateMachineState UpdateWithDt(float dt)
-	{
-		battlePuck.UpdateNormalMovement();
-		return this;
-	}
 }

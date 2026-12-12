@@ -6,7 +6,7 @@
 
 ## 项目状态
 
-本轮校验与回归测试已完成，目前已发现的原版遗留 Bug 和复原过程中引入的 Bug 均已修复。如果没有重大漏洞或功能缺失，项目将暂时停止更新。欢迎大家积极通过 [GitHub Issues](https://github.com/FluorescentLava/dark-nebula-rebuild/issues) 反馈问题，尽量附上设备与系统版本、复现步骤，以及截图或录屏。
+0.4.3 将两部工程升级到 Unity 6.7 LTS，修复二代第 14 关绿色机器人穿过磁吸圆环和墙壁的问题。六种 BattlePuck 机器人共用同一套碰撞处理。如果没有重大漏洞或功能缺失，项目将暂时停止更新。欢迎大家积极通过 [GitHub Issues](https://github.com/FluorescentLava/dark-nebula-rebuild/issues) 反馈问题，尽量附上设备与系统版本、复现步骤，以及截图或录屏。
 
 ## 功能
 
@@ -39,11 +39,11 @@
 
 ## 从源码构建
 
-从选定的 GitHub Release 下载 **Source code (zip)** 或 **Source code (tar.gz)**，也可直接检出对应标签。GitHub 会按发布标签自动生成源码归档；额外上传的发布资产为两代 Android APK 和两代未签名 iOS IPA。使用 Unity **6000.4.11f1** 分别打开 `EpisodeOne` 或 `EpisodeTwo` 工程，并安装所需的 Android 或 iOS Build Support 模块。源码归档不包含本地缓存、构建产物、验证工具或签名密钥。
+从选定的 GitHub Release 下载 **Source code (zip)** 或 **Source code (tar.gz)**，也可直接检出对应标签。GitHub 会按发布标签自动生成源码归档；额外上传的发布资产为两代 Android APK 和两代未签名 iOS IPA。使用 Unity **6000.7.0f1** 分别打开 `EpisodeOne` 或 `EpisodeTwo` 工程，并安装所需的 Android 或 iOS Build Support 模块。源码归档不包含本地缓存、构建产物、验证工具或签名密钥。
 
-Android 构建入口为各工程 `Assets/Editor` 下的 `BuildEpisodeOne.Build` 和 `BuildEpisodeTwo.Build`，目标为 ARM64，最低 Android API 26、目标 API 35。需配置 Android SDK、NDK **27.2.12479018** 与 JDK **17**；构建入口可通过 `DARK_NEBULA_JDK17` 读取 JDK 路径。自行分发 Android 包时需使用自己的签名密钥库。
+Android 构建入口为各工程 `Assets/Editor` 下的 `BuildEpisodeOne.Build` 和 `BuildEpisodeTwo.Build`，目标为 ARM64，最低 Android API 26、目标 API 35。需配置 Android SDK（Platform Tools 37.0.1 或更新版本）、NDK **27.2.12479018** 与 JDK **17**；构建入口可通过 `DARK_NEBULA_JDK17` 读取 JDK 路径。自行分发 Android 包时需使用自己的签名密钥库。
 
-iOS 构建需将对应工程切换到 iOS 并导出 Xcode 工程。仓库的手动 **Build iOS** GitHub Actions 工作流包含 Unity 导出、Xcode Release 编译和未签名 IPA 打包步骤。构建需要 macOS 与 Xcode；真机安装还需要 Apple 签名和描述文件。
+最低支持 iOS 16。iOS 构建需将对应工程切换到 iOS 并导出 Xcode 工程。仓库的手动 **Build iOS** GitHub Actions 工作流包含 Unity 导出、Xcode Release 编译和未签名 IPA 打包步骤。构建需要 macOS 与 Xcode；真机安装还需要 Apple 签名和描述文件。
 
 ## 许可
 

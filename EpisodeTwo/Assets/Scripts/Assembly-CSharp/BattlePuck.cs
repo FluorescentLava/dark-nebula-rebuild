@@ -67,6 +67,7 @@ public class BattlePuck : Enemy
 	private float rotation;
 
 	private float speed;
+	private Rigidbody body;
 
 	private string _spriteName = "Entity_enemy_battlepuck";
 
@@ -244,6 +245,9 @@ public class BattlePuck : Enemy
 
 	private void InitAfterStart()
 	{
+		body = GetComponent<Rigidbody>();
+		speed = 0f;
+		body.linearVelocity = Vector3.zero;
 		HideSprite(BottomSprite);
 		HideSprite(BodySprite);
 		HideSprite(TopSprite);
@@ -502,32 +506,48 @@ public class BattlePuck : Enemy
 		}
 	}
 
-	public void UpdateNormalMovement()
+	private void FixedUpdate()
 	{
-		if (Time.timeScale != 0f && !(World.vessel == null))
+		if (body == null || IsPooled || IsFrozen || isDead)
 		{
-			float a = FLD.Math.AngleFromPositions(World.vessel.transform.position, base.transform.position);
-			float num = (float)System.Math.PI / 250f * Time.deltaTime * 30f;
-			float num2 = (0f - SmallestDifference(a, rotation)) * Time.deltaTime * 30f;
-			float num3 = num2 - num;
-			rotation += num3 * Time.deltaTime * 9f;
-			Vector3 vector = FLD.Math.AngleToVector3Z(rotation);
-			float num4 = Mathf.Min(World.Difficulty, 1f);
-			float num5 = targetSpeed * num4;
-			if (isStunned)
-			{
-				num5 = 0f;
-			}
-			speed += (num5 - speed) * Time.deltaTime * 5f * num4;
-			Vector3 vector2 = vector * speed * (1f - drag);
-			if ((mini == 2 || mini == 5) && (pushVector.x != 0f || pushVector.y != 0f))
-			{
-				vector2.x += pushVector.x;
-				vector2.z += pushVector.y;
-				pushVector.x *= 0.95f;
-				pushVector.y *= 0.95f;
-			}
-			base.GetComponent<Rigidbody>().MovePosition(base.transform.position + vector2);
+			return;
+		}
+		// Leave newly split pucks free to move under their spawn impulse.
+		StateMachineState current = state?.CurrentState();
+		if (!(current is BattlePuckPatrol || current is BattlePuckActivate || current is BattlePuckAggressive))
+		{
+			return;
+		}
+		if (World.vessel == null || !IsMovementEnabled)
+		{
+			body.linearVelocity = Vector3.zero;
+			return;
+		}
+
+		// Level speeds are distances per original 30 Hz tick. Drive the dynamic
+		// body through the solver so walls block it and ElectroPucks receive impulses.
+		const float ticksPerSecond = 30f;
+		float dt = Time.fixedDeltaTime;
+		float heading = FLD.Math.AngleFromPositions(World.vessel.transform.position, body.position);
+		rotation -= (SmallestDifference(heading, rotation) + Mathf.PI / 250f) * dt * 9f;
+		float difficulty = Mathf.Min(World.Difficulty, 1f);
+		float desiredSpeed = isStunned ? 0f : targetSpeed * difficulty;
+		speed = Mathf.Lerp(speed, desiredSpeed, dt * 5f * difficulty);
+		Vector3 movement = FLD.Math.AngleToVector3Z(rotation) * speed * (1f - drag);
+		if ((mini == 2 || mini == 5) && pushVector != Vector2.zero)
+		{
+			movement.x += pushVector.x;
+			movement.z += pushVector.y;
+			pushVector *= Mathf.Pow(0.95f, dt * ticksPerSecond);
+		}
+		body.linearVelocity = movement * ticksPerSecond;
+	}
+
+	private void OnDisable()
+	{
+		if (body != null)
+		{
+			body.linearVelocity = Vector3.zero;
 		}
 	}
 

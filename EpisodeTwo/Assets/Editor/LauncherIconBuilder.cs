@@ -13,7 +13,6 @@ internal static class LauncherIconBuilder
     private const string Source = "Assets/Icons/IOSIcon.png";
     private const string Foreground = "Assets/Icons/AndroidAdaptiveForeground.png";
     private const string Background = "Assets/Icons/AndroidAdaptiveBackground.png";
-    private const string Round = "Assets/Icons/AndroidRoundIcon.png";
 
     public static void SetIcons()
     {
@@ -25,13 +24,12 @@ internal static class LauncherIconBuilder
         {
             // Fill the visible adaptive icon with the original artwork; extend its edges
             // into Android's extra overscan area instead of adding a black frame.
-            Write(Foreground, MakeLayer(null, 0f, new Color32(0, 0, 0, 0)));
+            Write(Foreground, MakeTransparentLayer());
             Write(Background, MakeExtendedLayer(source, 0.62f));
-            Write(Round, MakeLayer(source, 1f, new Color32(18, 18, 20, 255)));
         }
         finally { UnityEngine.Object.DestroyImmediate(source); }
 
-        foreach (var path in new[] { Foreground, Background, Round, Source })
+        foreach (var path in new[] { Foreground, Background })
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -44,9 +42,7 @@ internal static class LauncherIconBuilder
 
         var fg = AssetDatabase.LoadAssetAtPath<Texture2D>(Foreground);
         var bg = AssetDatabase.LoadAssetAtPath<Texture2D>(Background);
-        var round = AssetDatabase.LoadAssetAtPath<Texture2D>(Round);
-        var legacy = AssetDatabase.LoadAssetAtPath<Texture2D>(Source);
-        if (fg == null || bg == null || round == null || legacy == null) throw new Exception("Unable to import Android launcher icons");
+        if (fg == null || bg == null) throw new Exception("Unable to import Android launcher icons");
 
         var adaptive = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive);
         foreach (var icon in adaptive)
@@ -55,15 +51,6 @@ internal static class LauncherIconBuilder
             icon.SetTexture(fg, 1);
         }
         PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive, adaptive);
-        SetSingle(AndroidPlatformIconKind.Round, round);
-        SetSingle(AndroidPlatformIconKind.Legacy, legacy);
-    }
-
-    private static void SetSingle(PlatformIconKind kind, Texture2D texture)
-    {
-        var icons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
-        foreach (var icon in icons) icon.SetTexture(texture, 0);
-        PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
     }
 
     private static Texture2D MakeExtendedLayer(Texture2D source, float fraction)
@@ -83,24 +70,10 @@ internal static class LauncherIconBuilder
         return image;
     }
 
-    private static Texture2D MakeLayer(Texture2D source, float fraction, Color32 fill)
+    private static Texture2D MakeTransparentLayer()
     {
         var image = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
-        var pixels = new Color32[Size * Size];
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = fill;
-        if (source != null)
-        {
-            int side = Mathf.RoundToInt(Size * fraction);
-            int start = (Size - side) / 2;
-            for (int y = 0; y < side; y++)
-            for (int x = 0; x < side; x++)
-            {
-                Color color = source.GetPixelBilinear((x + 0.5f) / side, (y + 0.5f) / side);
-                if (fill.a != 0) color = Color.Lerp((Color)fill, color, color.a);
-                pixels[(start + y) * Size + start + x] = color;
-            }
-        }
-        image.SetPixels32(pixels);
+        image.SetPixels32(new Color32[Size * Size]);
         image.Apply();
         return image;
     }

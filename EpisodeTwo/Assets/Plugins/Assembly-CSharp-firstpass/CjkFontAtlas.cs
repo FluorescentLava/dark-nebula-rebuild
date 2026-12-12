@@ -157,7 +157,7 @@ public static class CjkFontAtlas
     public static Material MaterialFor(string style, Texture2D gradient = null, int gradientIndex = 0, int gradientCount = 1, bool literal = false)
     {
         Load(); Material material;
-        string key = (literal ? "literal/" : "static/") + style + (gradient != null ? "/" + gradient.GetInstanceID() + "/" + gradientIndex + "/" + gradientCount : "");
+        string key = (literal ? "literal/" : "static/") + style + (gradient != null ? "/" + gradient.GetEntityId() + "/" + gradientIndex + "/" + gradientCount : "");
         if (materials.TryGetValue(key, out material) && material != null) return material;
         Texture2D ramp = Resources.Load<Texture2D>("Fonts/ChineseTintRamps");
         material = new Material(Resources.Load<Shader>("ChineseText")) { name = (literal ? "Chinese player name / " : "Chinese text / ") + style };

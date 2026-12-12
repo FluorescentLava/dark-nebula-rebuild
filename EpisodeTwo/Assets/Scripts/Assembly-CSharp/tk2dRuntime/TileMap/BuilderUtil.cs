@@ -209,9 +209,12 @@ namespace tk2dRuntime.TileMap
 				int unityLayer = tileMap.data.Layers[num2].unityLayer;
 				if (layer.gameObject != null)
 				{
-					if (!editMode && !layer.gameObject.active)
+					if (!editMode && !layer.gameObject.activeSelf)
 					{
-						layer.gameObject.SetActiveRecursively(true);
+						foreach (Transform child in layer.gameObject.GetComponentsInChildren<Transform>(true))
+						{
+							child.gameObject.SetActive(true);
+						}
 					}
 					layer.gameObject.name = tileMap.data.Layers[num2].name;
 					layer.gameObject.transform.localPosition = new Vector3(0f, 0f, num);

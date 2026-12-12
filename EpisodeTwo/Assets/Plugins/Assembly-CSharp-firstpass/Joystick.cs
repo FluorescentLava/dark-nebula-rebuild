@@ -52,7 +52,7 @@ public class Joystick : MonoBehaviour
 
 	private void Disable()
 	{
-		base.gameObject.active = false;
+		base.gameObject.SetActive(false);
 	}
 
 	private void ResetJoystick()

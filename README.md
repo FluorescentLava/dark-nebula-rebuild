@@ -6,7 +6,7 @@ A Unity 6 restoration of **Dark Nebula Episode One** and **Episode Two** for mod
 
 ## Project status
 
-The current verification and regression work is complete. All currently identified bugs inherited from the original games or introduced during restoration have been fixed. Active development is on hold unless a major bug or missing feature is found. Please report problems through [GitHub Issues](https://github.com/FluorescentLava/dark-nebula-rebuild/issues), ideally with your device, system version, steps to reproduce, and screenshots or recordings.
+Version 0.4.3 upgrades both projects to Unity 6.7 LTS and fixes the green robot passing through rings and walls in Episode Two, level 14. All six BattlePuck variants share the updated collision handling. Active development is on hold unless a major bug or missing feature is found. Please report problems through [GitHub Issues](https://github.com/FluorescentLava/dark-nebula-rebuild/issues), ideally with your device, system version, steps to reproduce, and screenshots or recordings.
 
 ## Features
 
@@ -39,11 +39,11 @@ The current verification and regression work is complete. All currently identifi
 
 ## Build from source
 
-Download **Source code (zip)** or **Source code (tar.gz)** from the selected GitHub release, or check out its tag. GitHub generates these archives from the release tag; uploaded release assets contain the two Android APKs and two unsigned iOS IPAs. Open `EpisodeOne` or `EpisodeTwo` as a separate project in Unity **6000.4.11f1**, with the relevant Android or iOS Build Support module installed. Local caches, build products, validation tooling and signing keys are excluded from the source archive.
+Download **Source code (zip)** or **Source code (tar.gz)** from the selected GitHub release, or check out its tag. GitHub generates these archives from the release tag; uploaded release assets contain the two Android APKs and two unsigned iOS IPAs. Open `EpisodeOne` or `EpisodeTwo` as a separate project in Unity **6000.7.0f1**, with the relevant Android or iOS Build Support module installed. Local caches, build products, validation tooling and signing keys are excluded from the source archive.
 
-For Android, the editor entry points are `BuildEpisodeOne.Build` and `BuildEpisodeTwo.Build` under each project's `Assets/Editor`. They target ARM64 and Android API 26 or newer, with target API 35. Configure Android SDK, NDK **27.2.12479018** and JDK **17**; the build entry points accept the JDK path through `DARK_NEBULA_JDK17`. Android distribution signing uses your own keystore.
+For Android, the editor entry points are `BuildEpisodeOne.Build` and `BuildEpisodeTwo.Build` under each project's `Assets/Editor`. They target ARM64 and Android API 26 or newer, with target API 35. Configure Android SDK with Platform Tools 37.0.1 or newer, NDK **27.2.12479018** and JDK **17**; the build entry points accept the JDK path through `DARK_NEBULA_JDK17`. Android distribution signing uses your own keystore.
 
-For iOS, switch the chosen project to iOS and export an Xcode project. The repository's manual **Build iOS** GitHub Actions workflow shows the Unity export, Xcode Release compilation and unsigned IPA packaging steps. Building requires macOS and Xcode; device installation additionally requires Apple signing and provisioning.
+The minimum iOS version is 16. For iOS, switch the chosen project to iOS and export an Xcode project. The repository's manual **Build iOS** GitHub Actions workflow shows the Unity export, Xcode Release compilation and unsigned IPA packaging steps. Building requires macOS and Xcode; device installation additionally requires Apple signing and provisioning.
 
 ## License
 
